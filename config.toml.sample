@@ -1,0 +1,62 @@
+# --- [核心配置] ---
+
+# 图片下载并发限制。
+# 这限制了同时向图片服务器发起下载请求的数量。
+# 设置为 0 表示不限制，将尽可能并发所有请求。
+download_concurrent_limit = 6
+
+# 章节任务并发限制。
+# 这限制了同时处理的漫画章节数量。例如，如果设为 4，程序会同时处理 4 个章节的下载任务。
+# 建议设置为你的 CPU 核心数，以平衡网络和 CPU 负载。
+# 设置为 0 表示不限制。
+task_concurrent_limit = 1
+
+# 你的漫画订阅关键词列表。
+# 程序将使用这些关键词进行搜索，并自动下载第一个搜索结果。
+# 请尽量使用完整且准确的官方标题。
+subscriptions = [
+    "女装してめんどくさい事になってるネクラとヤンキーの両片想い",
+    # "在这里添加更多漫画标题"
+]
+
+# (可选) 你的 Pixiv Comic Cookie。
+# 对于下载免费章节，此项不是必需的。
+# cookie = ""
+
+
+# --- [守护进程配置] ---
+# 如果您使用 -d 或 --daemon 参数运行程序，此配置才会生效。
+[daemon]
+# 任务执行完毕后的等待时间（秒）。
+# 86400 表示每 24 小时检查一次更新。
+interval_seconds = 86400
+
+# [可选] 配置输出图片的格式和质量
+[image_output]
+# format 可选值为 "webp", "jpeg", "mozjpeg", "avif"
+# quality 是一个 0-100 的整数，仅对 "jpeg", "mozjpeg"和 "avif" 生效
+format = "webp"
+quality = 75
+
+
+# --- [存储配置] ---
+# 你必须选择以下两种存储方式中的一种，并注释掉另一种。
+
+# [选项 1: 本地存储]
+#[output]
+#type = "local"
+# 漫画保存的本地根路径。
+#path = "./downloads"
+
+# [选项 2: S3/OSS 兼容对象存储]
+# 注意：要使用此功能，必须在编译时启用 `oss` 特性标志:
+# cargo build --release --features oss
+#[output]
+#type = "s3"
+#endpoint = "https://s3.your-region.amazonaws.com"
+#bucket = "your-manga-bucket"
+#region = "us-east-1"
+#access_key_id = "YOUR_ACCESS_KEY"
+#secret_access_key = "YOUR_SECRET_KEY"
+# (可选) 在存储桶内的基础路径/前缀。
+#base_path = "manga-collection"
